@@ -6,6 +6,7 @@ public class Database(IConfiguration configuration) : IDatabase
 {
     private const string TableName = "StorageItems";
     private const string DbName = "AdditionDatabase";
+    public const int MaxKeyLength = 200;
 
     private readonly string _connectionString = configuration.GetConnectionString("SqlServer")
         ?? throw new InvalidOperationException("Connection string 'SqlServer' is missing from configuration.");
@@ -23,7 +24,7 @@ public class Database(IConfiguration configuration) : IDatabase
         IF OBJECT_ID(N'{TableName}', N'U') IS NULL
         BEGIN
             CREATE TABLE {TableName} (
-                [Key] NVARCHAR(200) PRIMARY KEY,
+                [Key] NVARCHAR({MaxKeyLength}) PRIMARY KEY,
                 [Value] NVARCHAR(MAX) NOT NULL
             );
         END";
